@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Barra lateral (visível a partir de 1024px) -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <span class="icon" data-icon="moon" data-size="23"></span>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navegação principal">
+        <button class="nav-btn is-active" aria-label="Início">
+          <span class="nav-btn__indicator"></span>
+          <span class="icon" data-icon="home"></span>
+        </button>
+        <button class="nav-btn" aria-label="Calendário">
+          <span class="icon" data-icon="calendar"></span>
+        </button>
+        <button class="nav-btn" aria-label="Progresso">
+          <span class="icon" data-icon="chart"></span>
+        </button>
+        <button class="nav-btn" aria-label="Ajustes">
+          <span class="icon" data-icon="settings"></span>
+        </button>
+      </nav>
+
+      <button class="sidebar__profile" aria-label="Perfil">BR</button>
+    </aside>
+
+    <div class="page">
+      <!-- Cabeçalho -->
+      <header class="header">
+        <div class="header__brand">
+          <div class="header__brand-logo">
+            <span class="icon" data-icon="moon" data-size="21"></span>
+          </div>
+          <span class="font-display header__brand-name">Resting</span>
+        </div>
+
+        <div class="header__date">
+          <p>Quarta-feira, 7 de outubro</p>
+        </div>
+
+        <div class="header__right">
+          <button class="bell-btn" aria-label="Notificações">
+            <span class="icon" data-icon="bell" data-size="18"></span>
+            <span class="bell-btn__dot"></span>
+          </button>
+          <div class="header__user">
+            <p class="header__user-name">Bryan</p>
+            <p class="header__user-level">Nível sereno</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Saudação -->
+      <section class="greeting">
+        <p class="greeting__eyebrow">
+          <span class="icon" data-icon="sparkles" data-size="15"></span>
+          Seu momento de desacelerar
+        </p>
+        <h1 class="font-display greeting__title">Boa noite, Bryan.</h1>
+        <p class="greeting__text">
+          Deixe o dia ir embora. Sua rotina está pronta para uma noite mais tranquila.
+        </p>
+      </section>
+
+      <!-- Linha 1: objetivos + diário do sono -->
+      <div class="grid grid--top">
+        <section class="card sleep-card">
+          <div class="sleep-card__inner">
+            <div class="sleep-card__head">
+              <div>
+                <span class="badge">Objetivos de bem-estar</span>
+                <h2 class="font-display sleep-card__title">Pequenos passos, noites melhores</h2>
+                <p class="sleep-card__subtitle">
+                  Acompanhe hábitos simples que ajudam você a dormir bem
+                </p>
+              </div>
+              <div class="sleep-card__icon">
+                <span class="icon" data-icon="sparkles" data-size="22"></span>
+              </div>
+            </div>
+
+            <div class="tabs" id="goal-tabs">
+              <button class="tabs__btn" data-period="daily">Diários</button>
+              <button class="tabs__btn" data-period="weekly">Semanais</button>
+            </div>
+
+            <div class="goals" id="goal-list"></div>
+
+            <div class="progress">
+              <div class="progress__bar">
+                <div class="progress__fill" id="goal-progress-fill"></div>
+              </div>
+              <span class="progress__label" id="goal-progress-label"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card diary">
+          <div class="diary__head">
+            <div>
+              <p class="eyebrow">Diário do sono</p>
+              <h2 class="font-display diary__title">Outubro de 2026</h2>
+            </div>
+            <div class="diary__icon">
+              <span class="icon" data-icon="calendar" data-size="19"></span>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span class="legend__item"><span class="legend__dot legend__dot--good"></span>Bom sono</span>
+            <span class="legend__item"><span class="legend__dot legend__dot--bad"></span>Sono ruim</span>
+          </div>
+
+          <div class="calendar" id="calendar"></div>
+
+          <div class="diary__question">
+            <p class="diary__question-text" id="sleep-question"></p>
+            <div class="diary__choices">
+              <button class="choice choice--good" id="choice-good">
+                <span class="icon" data-icon="check" data-size="14"></span> Dormi bem
+              </button>
+              <button class="choice choice--bad" id="choice-bad">
+                <span class="icon" data-icon="x" data-size="14"></span> Dormi mal
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Linha 2: rotina + última noite -->
+      <div class="grid grid--bottom">
+        <section class="card routine">
+          <div class="routine__head">
+            <div>
+              <p class="eyebrow">Preparação para dormir</p>
+              <h2 class="font-display routine__title">Sua rotina</h2>
+            </div>
+            <p class="routine__count" id="routine-count"></p>
+          </div>
+          <div class="routine__list" id="routine-list"></div>
+        </section>
+
+        <button class="card last-night">
+          <div class="last-night__icon">
+            <span class="icon" data-icon="chart" data-size="24"></span>
+          </div>
+          <div class="last-night__body">
+            <p class="eyebrow">Última noite</p>
+            <div class="last-night__value">
+              <span class="font-display last-night__hours">7h 42</span>
+              <span class="last-night__delta">+ 24 min</span>
+            </div>
+            <p class="last-night__quality">Qualidade do sono: 86%</p>
+          </div>
+          <span class="last-night__chevron">
+            <span class="icon" data-icon="chevron" data-size="20"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
